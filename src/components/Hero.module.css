@@ -3,19 +3,7 @@
   overflow-x: clip;
   overflow-y: visible;
   z-index: 2;
-  padding: clamp(40px, 6vw, 80px) clamp(24px, 6vw, 96px) clamp(24px, 4vw, 56px);
-}
-
-.circuits {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 260px;
-  z-index: 0;
-  opacity: 0.6;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, #000 65%, transparent 98%);
-  mask-image: linear-gradient(180deg, #000 65%, transparent 98%);
+padding: clamp(40px, 6vw, 80px) clamp(24px, 6vw, 96px) clamp(0px, 1vw, 16px);
 }
 
 /* ---------- top row: shell + title ---------- */

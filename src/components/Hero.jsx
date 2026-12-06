@@ -19,7 +19,6 @@ const DESCRIPTION_TEXT =
 export default function Hero() {
   return (
     <section className={styles.hero} id="top">
-      <img src="/images/group-r-5.svg" className={styles.circuits} alt="" aria-hidden="true" />
       <WaveBackground />
 
       <div className={styles.top}>
