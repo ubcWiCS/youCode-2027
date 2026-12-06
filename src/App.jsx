@@ -8,14 +8,14 @@ import circuitsImg from './assets/circuits.svg'
 export default function App() {
   return (
     <div className={styles.page}>
+      <div
+        className={styles.circuits}
+        style={{ backgroundImage: `url("${circuitsImg}")` }}
+        aria-hidden="true"
+      />
       {<Navbar />}
       <main>
         <div className={styles.purpleZone}>
-        <div
-          className={styles.circuits}
-          style={{ backgroundImage: `url("${circuitsImg}")` }}
-          aria-hidden="true"
-        />          
           <Hero />
           <Recap />
         </div>
