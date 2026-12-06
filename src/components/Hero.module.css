@@ -3,7 +3,7 @@
   overflow-x: clip;
   overflow-y: visible;
   z-index: 2;
-padding: clamp(40px, 6vw, 80px) clamp(24px, 6vw, 96px) clamp(0px, 1vw, 16px);
+  padding: clamp(40px, 6vw, 80px) clamp(24px, 6vw, 96px) clamp(0px, 1vw, 16px);
 }
 
 /* ---------- top row: shell + title ---------- */
@@ -193,14 +193,17 @@ padding: clamp(40px, 6vw, 80px) clamp(24px, 6vw, 96px) clamp(0px, 1vw, 16px);
     grid-template-columns: 1fr;
     justify-items: center;
   }
+
+  /* same cluster as desktop, just centred and bigger.
+     No .starfish / .seashell overrides: they keep their desktop % positions. */
   .shellWrap {
-    width: min(64vw, 320px);
+    --shell-w: min(78vw, 400px);
+    width: var(--shell-w);
     justify-self: center;
     margin-left: 0;
-    transform: translateX(8vw);
+    transform: none;
+    margin-bottom: calc(var(--shell-w) * 0.12);   /* room for the seashell hanging below the shell */
   }
-  .starfish { left: -10%; width: 30%; }
-  .seashell { left: -8%; width: 20%; }
 
   .titleBlock {
     justify-self: center;
