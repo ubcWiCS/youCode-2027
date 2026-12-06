@@ -18,6 +18,17 @@
   opacity: 0.55;
 }
 
+.purpleZone {
+  position: relative;
+  display: flow-root;   /* makes the box contain its children, so the background covers them fully */
+  background: linear-gradient(
+    180deg,
+    var(--purple-light) 0%,
+    var(--purple-light) 70%,   /* where the fade starts: raise it to keep purple longer */
+    transparent 100%
+  );
+}
+
 .footer {
   position: relative;
   z-index: 2;

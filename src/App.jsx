@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Recap from './components/Recap'
 import ContactCard from './components/ContactCard'
 import styles from './App.module.css'
 
@@ -8,7 +9,10 @@ export default function App() {
     <div className={styles.page}>
       {<Navbar />}
       <main>
-        <Hero />
+        <div className={styles.purpleZone}>
+          <Hero />
+          <Recap />
+        </div>
         <ContactCard />
       </main>
       <footer className={styles.footer}>youCode © 2027 — coming soon</footer>
