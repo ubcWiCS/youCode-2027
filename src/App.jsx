@@ -3,6 +3,7 @@ import Hero from './components/Hero'
 import Recap from './components/Recap'
 import ContactCard from './components/ContactCard'
 import styles from './App.module.css'
+import circuitsImg from './assets/circuits.svg'
 
 export default function App() {
   return (
@@ -10,6 +11,11 @@ export default function App() {
       {<Navbar />}
       <main>
         <div className={styles.purpleZone}>
+        <div
+          className={styles.circuits}
+          style={{ backgroundImage: `url("${circuitsImg}")` }}
+          aria-hidden="true"
+        />          
           <Hero />
           <Recap />
         </div>
