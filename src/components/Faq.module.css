@@ -1,0 +1,189 @@
+.faq {
+  --svg-w: 1440;
+  --svg-h: 1369;
+  --seam-top: 836;
+  --seam-bottom: 881;
+
+  /* 1 SVG unit expressed in screen pixels; everything below scales with the width */
+  --u: calc(100cqw / var(--svg-w));
+
+  position: relative;
+  z-index: 2;
+  container-type: inline-size;   /* makes 1cqw = 1% of this section's width */
+}
+
+.blob {
+  position: relative;
+  min-height: calc(var(--svg-h) * var(--u));
+
+  /* heading starts 40 SVG units below the solid green's top edge (y = 394) */
+  --pad-top: calc((394 + 40) * var(--u));
+  /* bottom padding only needs to keep the content above the bottom leaves */
+  --pad-bottom: calc(120 * var(--u));
+
+  --content-left: 13cqw;
+  --content-w: 57cqw;
+}
+
+/* ---------- the stretchy background (3-slice) ---------- */
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  box-sizing: border-box;
+  border-style: solid;
+  border-color: transparent;
+  /* top and bottom strips are drawn at the SVG's real proportions */
+  border-width:
+    calc(var(--seam-top) * var(--u))
+    0
+    calc((var(--svg-h) - var(--seam-bottom)) * var(--u))
+    0;
+  /* "slice" = where to cut the image; "fill" = also paint the stretchy middle */
+  border-image-source: url('../assets/faq.svg');
+  border-image-slice: var(--seam-top) 0 calc(var(--svg-h) - var(--seam-bottom)) 0 fill;
+  border-image-repeat: stretch;
+}
+
+/* ---------- content ---------- */
+.content {
+  position: relative;
+  z-index: 1;
+  width: var(--content-w);
+  margin-left: var(--content-left);
+  padding: var(--pad-top) 0 var(--pad-bottom);
+  padding-bottom: 400px;
+}
+
+.heading {
+  margin: 0 0 clamp(12px, 2vw, 28px);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(36px, 5.2vw, 76px);
+  line-height: 1;
+  color: var(--mint);
+}
+
+/* two columns that share rows: opening one pushes the row below it down */
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;            /* a neighbour keeps its own height */
+  gap: clamp(8px, 1vw, 14px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  --faq-ink: var(--navy);
+  --faq-border: var(--blue);     /* check both against faq-questions.svg */
+  background: var(--mint);
+  border: 1px solid var(--faq-border);
+  border-radius: 10px;
+  transition: box-shadow 0.3s ease;
+}
+
+.itemOpen {
+  box-shadow: 0 6px 16px rgba(0, 60, 50, 0.3);
+}
+
+.questionHeading {
+  margin: 0;
+  font-size: inherit;
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: clamp(10px, 1.2vw, 16px) clamp(12px, 1.4vw, 18px);
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(14px, 1.25vw, 18px);
+  color: var(--faq-ink);
+  border-radius: 10px;
+}
+
+.question:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.chevron {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.itemOpen .chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- answer: animates its height from 0 to its content ---------- */
+.answerWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;            /* keeps the closed link out of the tab order */
+  transition:
+    grid-template-rows 0.3s ease,
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;   /* hide only after the closing animation ends */
+}
+
+.answerOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.3s ease,
+    opacity 0.3s ease,
+    visibility 0s;
+}
+
+.answerClip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.divider {
+  margin: 0 clamp(12px, 1.4vw, 18px);
+  border-top: 1px solid rgba(18, 2, 102, 0.25);
+}
+
+.answer {
+  padding: 12px clamp(12px, 1.4vw, 18px) 16px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.6;
+  color: var(--faq-ink);
+}
+
+.answer a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.answer a:hover {
+  opacity: 0.8;
+}
+
+/* ---------- phones: one column, wider content ---------- */
+@media (max-width: 720px) {
+  .blob {
+    --content-left: 9cqw;
+    --content-w: 82cqw;
+  }
+  .list {
+    grid-template-columns: 1fr;
+  }
+}
