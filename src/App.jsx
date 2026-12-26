@@ -4,6 +4,8 @@ import Recap from './components/Recap'
 import ContactCard from './components/ContactCard'
 import styles from './App.module.css'
 import circuitsImg from './assets/circuits.svg'
+import Faq from './components/Faq'
+
 
 export default function App() {
   return (
@@ -18,6 +20,7 @@ export default function App() {
         <div className={styles.purpleZone}>
           <Hero />
           <Recap />
+          <Faq />
         </div>
         <ContactCard />
       </main>
