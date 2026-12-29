@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import styles from './Recap.module.css'
 import recapHeading from '../assets/recap.svg'
-import camera from '../assets/camera.svg'
+import camera from '../assets/camera.webp'
 import flashdrive from '../assets/flashdrive.svg'
 import star1 from '../assets/star-1.svg'
 import star2 from '../assets/star-2.svg'
-import defaultPhoto from '../assets/default-photo.svg'
+import defaultPhoto from '../assets/default-photo.webp'
 
 // TODO: swap each photo for the real one once Maryum adds them to the Google Drive.
 // left / top / width are % of the card cluster; tilt is the resting rotation in degrees.

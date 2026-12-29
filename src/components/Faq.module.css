@@ -41,8 +41,9 @@
     calc((var(--svg-h) - var(--seam-bottom)) * var(--u))
     0;
   /* "slice" = where to cut the image; "fill" = also paint the stretchy middle */
-  border-image-source: url('../assets/faq.svg');
-  border-image-slice: var(--seam-top) 0 calc(var(--svg-h) - var(--seam-bottom)) 0 fill;
+  /* faq.webp is exported at 2x, so the cut positions are doubled */
+  border-image-source: url('../assets/faq.webp');
+  border-image-slice: calc(var(--seam-top) * 2) 0 calc((var(--svg-h) - var(--seam-bottom)) * 2) 0 fill;
   border-image-repeat: stretch;
 }
 
