@@ -5,6 +5,10 @@ import ContactCard from './components/ContactCard'
 import styles from './App.module.css'
 import circuitsImg from './assets/circuits.svg'
 import Faq from './components/Faq'
+import Resources from './components/Resources'
+import Sponsors from './components/Sponsors'
+import Presenters from './components/Presenters'
+import Team from './components/Team'
 
 
 export default function App() {
@@ -22,6 +26,10 @@ export default function App() {
           <Recap />
           <Faq />
         </div>
+        <Resources />
+        <Sponsors />
+        <Presenters />
+        <Team />
         <ContactCard />
       </main>
       <footer className={styles.footer}>youCode © 2027 — coming soon</footer>
